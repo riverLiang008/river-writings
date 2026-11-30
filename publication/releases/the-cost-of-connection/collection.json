@@ -26,7 +26,7 @@
         },
         "en": {
           "file": "en/the-cost-of-attention.md",
-          "sha256": "bfa231796172b5a8696b3f9c96b2b04df5e41c85f5eb7fdcc44479fdc456e4cb"
+          "sha256": "f2f0370a07f86239983cb7d66ad5aaabadea93a3d1f9abcccacb6d96f63eef72"
         }
       }
     },
@@ -35,7 +35,7 @@
       "versions": {
         "en": {
           "file": "en/the-cost-of-being-loved.md",
-          "sha256": "b27a8edda37fcae751b0d847cd562d2fb375377f5e878ad25b3cd94ea7cddb69"
+          "sha256": "e40a1721cfa35441da82253692fc6df0c90b08149e29c4669435dc985c39b0a6"
         }
       },
       "englishTitle": "The Cost of Being Loved",
@@ -46,7 +46,7 @@
       "versions": {
         "en": {
           "file": "en/the-cost-of-loving-others.md",
-          "sha256": "7f44b5158c54c1c1266871a35b83d030c3fa5b60a52dada985a4ce09b7b17e11"
+          "sha256": "da98bd6810e946742c1650c2db13c5f3d98f7c5a0085c5e2429f849df73bd1c3"
         }
       },
       "englishTitle": "The Cost of Loving the Other",

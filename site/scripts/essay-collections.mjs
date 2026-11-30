@@ -14,9 +14,10 @@ export async function addEssayCollection(add, site, { id, number, scope }) {
     for (const [lang, version] of Object.entries(entry.versions)) {
       if (version.file !== `${lang}/${entry.id}.md`) throw new Error('Unexpected Nothing Serious file')
       const text = await readFile(resolve(directory, version.file), 'utf8')
-      const body = text.trimStart().replace(/\r\n/g, '\n')
+      const normalized = text.replace(/\r\n/g, '\n')
+      const body = normalized.trimStart()
       const title = lang === 'zh' ? entry.title : entry.englishTitle
-      if (!body.startsWith(`# ${title}\n`) || createHash('sha256').update(text).digest('hex') !== version.sha256 || /<script|<iframe|@include|\{\{|^---\n|Production Backlog|Production Notes|RECORD VO|Figma:|SRT is master/im.test(text)) throw new Error('Nothing Serious validation failed')
+      if (!body.startsWith(`# ${title}\n`) || createHash('sha256').update(normalized).digest('hex') !== version.sha256 || /<script|<iframe|@include|\{\{|^---\n|Production Backlog|Production Notes|RECORD VO|Figma:|SRT is master/im.test(text)) throw new Error('Nothing Serious validation failed')
       texts[lang] = body
     }
     entries.push({ ...entry, texts })
