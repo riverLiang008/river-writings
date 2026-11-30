@@ -21,6 +21,9 @@ const html = files.filter((path) => path.endsWith('.html'))
 expected.push('zh/preface.html', 'en/preface.html', ...['zh', 'en'].flatMap(lang => [`${lang}/literature/julian/index.html`, ...['perhaps-an-unemployed-drifter', 'the-coin-is-still-in-the-air', 'between-two-worlds', 'a-mark', 'january-fourteenth', 'go-to-germany', 'a-day-asleep-in-the-restroom', 'i-want-freedom', 'when-freedom-falls-silent', 'the-clouds-too-are-still', 'future-war-ruins', 'i-once-had-great-prospects', 'living-below-the-trees', 'a-group-of-diary-entries', 'am-i-sliding-into-mediocrity', 'julian'].map(id => `${lang}/literature/julian/editions/selected-v1/${id}.html`)]))
 expected.push(...['zh', 'en'].flatMap(lang => [`${lang}/literature/thought-experiments/index.html`, `${lang}/literature/thought-experiments/editions/selected-v1/sstm.html`, `${lang}/literature/thought-experiments/editions/selected-v1/ad.html`]))
 expected.push('zh/literature/nothing-serious/index.html', 'en/literature/nothing-serious/index.html', 'zh/literature/nothing-serious/editions/selected-v1/the-cost-of-attention.html', 'en/literature/nothing-serious/editions/selected-v1/ai-and-the-unequal-starting-point.html', 'en/literature/nothing-serious/editions/selected-v1/the-cost-of-being-needed.html')
+const seriesEntries = ['the-cost-of-being-needed', 'the-cost-of-attention', 'the-cost-of-being-loved', 'the-cost-of-loving-others']
+expected.push('zh/literature/the-cost-of-connection/index.html', 'en/literature/the-cost-of-connection/index.html', 'zh/literature/the-cost-of-connection/editions/selected-v1/the-cost-of-attention.html',
+  ...seriesEntries.map(id => 'en/literature/the-cost-of-connection/editions/selected-v1/' + id + '.html'))
 expected.push('en/about.html')
 if (html.length !== expected.length || expected.some((path) => !html.includes(path))) throw new Error('Unexpected page set in build')
 for (const path of files) {
@@ -168,9 +171,26 @@ for (const lang of ['zh', 'en']) {
 
 const nothingSeriousEn = 'en/literature/nothing-serious/'
 const nothingSeriousIndex = await readFile(resolve(output, nothingSeriousEn, 'index.html'), 'utf8')
+const connection = 'en/literature/the-cost-of-connection/'
+for (const lang of ['zh', 'en']) {
+  const series = await readFile(resolve(output, lang + '/literature/the-cost-of-connection/index.html'), 'utf8')
+  const original = await readFile(resolve(output, lang + '/literature/nothing-serious/index.html'), 'utf8')
+  for (const id of seriesEntries) {
+    const articleLang = lang === 'zh' && id === 'the-cost-of-attention' ? 'zh' : 'en'
+    const article = articleLang + '/literature/the-cost-of-connection/editions/selected-v1/' + id
+    if (!series.includes(article + '"') || original.split('</main>')[0].includes('/' + id + '"')) throw new Error('Incorrect collection placement for ' + id)
+    await readFile(resolve(output, article + '.html'), 'utf8')
+  }
+}
+for (const [lang, id] of [['zh', 'the-cost-of-attention'], ['en', 'the-cost-of-being-needed']]) {
+  const edition = '/editions/selected-v1/' + id
+  const old = await readFile(resolve(output, lang + '/literature/nothing-serious' + edition + '.html'), 'utf8')
+  if (!old.includes('http-equiv="refresh"') || !old.includes(lang + '/literature/the-cost-of-connection' + edition)) throw new Error('Missing redirect for ' + id)
+}
+const connectionIndex = await readFile(resolve(output, connection, 'index.html'), 'utf8')
 const newEssayPath = 'editions/selected-v1/the-cost-of-being-needed'
-if (!nothingSeriousIndex.includes(newEssayPath)) throw new Error('The Cost of Being Needed is missing from the contents')
-const newEssay = await readFile(resolve(output, nothingSeriousEn, newEssayPath + '.html'), 'utf8')
+if (!connectionIndex.includes(newEssayPath)) throw new Error('The Cost of Being Needed is missing from the contents')
+const newEssay = await readFile(resolve(output, connection, newEssayPath + '.html'), 'utf8')
 if (!newEssay.includes('https://medium.com/@houliang008/the-cost-of-being-needed-47fa3c87e1af')) throw new Error('Medium link is missing from The Cost of Being Needed')
 
 const essayPath = 'editions/selected-v1/ai-and-the-unequal-starting-point'

@@ -24,5 +24,10 @@ export const collections = [
     id: 'nothing-serious', title: '不是什么大事', englishTitle: 'Nothing Serious',
     zh: { genre: '视频随笔 / YouTube Lite', description: '从日常的问题出发，谈选择、关系、注意力，以及如何安排自己的生活。', contents: '' },
     en: { genre: 'Video Essays / YouTube Lite', description: 'Questions from everyday life: choice, relationships, attention, and how to shape a life of one’s own.', contents: '' }
+   },
+  {
+    id: 'the-cost-of-connection', title: 'The Cost of Connection', englishTitle: 'The Cost of Connection',
+    zh: { genre: '哲学随笔 / Essays', description: '从被需要、注意力、被爱和爱他人出发，讨论关系中的主体性与责任。', contents: '' },
+    en: { genre: 'Philosophical Essays', description: 'Four essays on being needed, giving attention, being loved, and loving another person.', contents: '' }
   }
 ]
