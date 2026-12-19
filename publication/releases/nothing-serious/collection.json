@@ -25,17 +25,6 @@
           "sha256": "3f159b5dc7abb069ebeb0c71cb34266036d01ca62ea1176986527eec2cdcfdab"
         }
       }
-    },
-    {
-      "id": "a-new-kind-of-heroine",
-      "title": "ChatGPT: 这个女主人公的“新”，不在于她是一个多么强大的女性，而在于她不再需要通过传统的女性叙事来证明自己。",
-      "englishTitle": "A New Kind of Heroine",
-      "versions": {
-        "zh": {
-          "file": "zh/a-new-kind-of-heroine.md",
-          "sha256": "ea7f8a9c3b419a8a059d40532cbdeec3452071e209ccda25fc99073f1cd3809c"
-        }
-      }
     }
   ]
 }

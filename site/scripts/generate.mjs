@@ -122,7 +122,7 @@ const julianCollection = await addJulian(add, site)
 const thoughtExperimentsCollection = await addThoughtExperiments(add, site)
 const nothingSeriousCollection = await addEssayCollection(add, site, {
   id: 'nothing-serious', number: '006', scope: {
-    'ai-and-the-unequal-starting-point': 'en', 'planet-gigi-gigi': 'en', 'a-new-kind-of-heroine': 'zh'
+    'ai-and-the-unequal-starting-point': 'en', 'planet-gigi-gigi': 'en'
   }
 })
 const costOfConnectionCollection = await addEssayCollection(add, site, {
