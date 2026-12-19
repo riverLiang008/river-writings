@@ -20,7 +20,7 @@ if (files.some(path => /afternoon/i.test(path))) throw new Error('Withdrawn afte
 const html = files.filter((path) => path.endsWith('.html'))
 expected.push('zh/preface.html', 'en/preface.html', ...['zh', 'en'].flatMap(lang => [`${lang}/literature/julian/index.html`, ...['perhaps-an-unemployed-drifter', 'the-coin-is-still-in-the-air', 'between-two-worlds', 'a-mark', 'january-fourteenth', 'go-to-germany', 'a-day-asleep-in-the-restroom', 'i-want-freedom', 'when-freedom-falls-silent', 'the-clouds-too-are-still', 'future-war-ruins', 'i-once-had-great-prospects', 'living-below-the-trees', 'a-group-of-diary-entries', 'am-i-sliding-into-mediocrity', 'julian'].map(id => `${lang}/literature/julian/editions/selected-v1/${id}.html`)]))
 expected.push(...['zh', 'en'].flatMap(lang => [`${lang}/literature/thought-experiments/index.html`, `${lang}/literature/thought-experiments/editions/selected-v1/sstm.html`, `${lang}/literature/thought-experiments/editions/selected-v1/ad.html`]))
-expected.push('zh/literature/nothing-serious/index.html', 'en/literature/nothing-serious/index.html', 'zh/literature/nothing-serious/editions/selected-v1/the-cost-of-attention.html', 'en/literature/nothing-serious/editions/selected-v1/ai-and-the-unequal-starting-point.html', 'en/literature/nothing-serious/editions/selected-v1/the-cost-of-being-needed.html')
+expected.push('zh/literature/nothing-serious/index.html', 'en/literature/nothing-serious/index.html', 'zh/literature/nothing-serious/editions/selected-v1/the-cost-of-attention.html', 'en/literature/nothing-serious/editions/selected-v1/ai-and-the-unequal-starting-point.html', 'en/literature/nothing-serious/editions/selected-v1/planet-gigi-gigi.html', 'zh/literature/nothing-serious/editions/selected-v1/a-new-kind-of-heroine.html', 'en/literature/nothing-serious/editions/selected-v1/the-cost-of-being-needed.html')
 const seriesEntries = ['the-cost-of-being-needed', 'the-cost-of-attention', 'the-cost-of-being-loved', 'the-cost-of-loving-others']
 expected.push('zh/literature/the-cost-of-connection/index.html', 'en/literature/the-cost-of-connection/index.html', 'zh/literature/the-cost-of-connection/editions/selected-v1/the-cost-of-attention.html',
   ...seriesEntries.map(id => 'en/literature/the-cost-of-connection/editions/selected-v1/' + id + '.html'))
@@ -193,6 +193,18 @@ if (!connectionIndex.includes(newEssayPath)) throw new Error('The Cost of Being 
 const newEssay = await readFile(resolve(output, connection, newEssayPath + '.html'), 'utf8')
 if (!newEssay.includes('https://medium.com/@houliang008/the-cost-of-being-needed-47fa3c87e1af')) throw new Error('Medium link is missing from The Cost of Being Needed')
 
+for (const [lang, id, mediumId] of [
+  ['en', 'planet-gigi-gigi', '33f63c9655f1'],
+  ['zh', 'a-new-kind-of-heroine', '6e20b7f2ddc2']
+]) {
+  const route = lang + '/literature/nothing-serious/editions/selected-v1/' + id
+  const page = await readFile(resolve(output, route + '.html'), 'utf8')
+  if (!page.includes('Also available on') || !page.includes(mediumId)) throw new Error('Missing Medium credit for ' + id)
+  for (const indexLang of ['en', 'zh']) {
+    const index = await readFile(resolve(output, indexLang + '/literature/nothing-serious/index.html'), 'utf8')
+    if (!index.includes(route + '"')) throw new Error('Missing Nothing Serious link for ' + id)
+  }
+}
 const essayPath = 'editions/selected-v1/ai-and-the-unequal-starting-point'
 if (!nothingSeriousIndex.includes(essayPath)) throw new Error('New Nothing Serious essay is missing from the contents')
 const essay = await readFile(resolve(output, nothingSeriousEn, essayPath + '.html'), 'utf8')

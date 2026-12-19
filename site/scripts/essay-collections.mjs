@@ -30,10 +30,10 @@ export async function addEssayCollection(add, site, { id, number, scope }) {
     const localizedEntries = entries.filter(entry => entry.versions[lang])
     const chapters = localizedEntries.map(entry => ({ title: english ? entry.englishTitle : entry.title, link: chapterLink(entry, lang) }))
     const indexChapters = entries.map(entry => {
-      const language = entry.versions[lang] ? lang : 'en'
-      return { title: language === 'en' ? entry.englishTitle : entry.title, link: chapterLink(entry, language), fallback: language !== lang }
+      const language = entry.versions[lang] ? lang : english ? 'zh' : 'en'
+      return { title: language === 'en' ? entry.englishTitle : entry.title, link: chapterLink(entry, language), fallback: language === lang ? undefined : language === 'en' ? 'English' : '??' }
     })
-    const contents = indexChapters.map((chapter, i) => `<li><a href="${(process.env.SITE_BASE || '/').slice(0, -1)}${chapter.link}"><span>${String(i + 1).padStart(2, '0')}</span><span>${chapter.title}${chapter.fallback ? '<span class="collection-keywords">English</span>' : ''}</span></a></li>`).join('')
+    const contents = indexChapters.map((chapter, i) => `<li><a href="${(process.env.SITE_BASE || '/').slice(0, -1)}${chapter.link}"><span>${String(i + 1).padStart(2, '0')}</span><span>${chapter.title}${chapter.fallback ? '<span class="collection-keywords">' + chapter.fallback + '</span>' : ''}</span></a></li>`).join('')
     add(`${root.slice(1)}index.md`, { title, lang: english ? 'en' : 'zh-CN', aside: false, outline: false }, `<div class="collection-book">
 <p class="collection-label">COLLECTION ${number}</p>
 
