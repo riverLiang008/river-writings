@@ -20,9 +20,9 @@ if (files.some(path => /afternoon/i.test(path))) throw new Error('Withdrawn afte
 const html = files.filter((path) => path.endsWith('.html'))
 expected.push('zh/preface.html', 'en/preface.html', ...['zh', 'en'].flatMap(lang => [`${lang}/literature/julian/index.html`, ...['perhaps-an-unemployed-drifter', 'the-coin-is-still-in-the-air', 'between-two-worlds', 'a-mark', 'january-fourteenth', 'go-to-germany', 'a-day-asleep-in-the-restroom', 'i-want-freedom', 'when-freedom-falls-silent', 'the-clouds-too-are-still', 'future-war-ruins', 'i-once-had-great-prospects', 'living-below-the-trees', 'a-group-of-diary-entries', 'am-i-sliding-into-mediocrity', 'julian'].map(id => `${lang}/literature/julian/editions/selected-v1/${id}.html`)]))
 expected.push(...['zh', 'en'].flatMap(lang => [`${lang}/literature/thought-experiments/index.html`, `${lang}/literature/thought-experiments/editions/selected-v1/sstm.html`, `${lang}/literature/thought-experiments/editions/selected-v1/ad.html`]))
-expected.push('zh/literature/nothing-serious/index.html', 'en/literature/nothing-serious/index.html', 'zh/literature/nothing-serious/editions/selected-v1/the-cost-of-attention.html', 'en/literature/nothing-serious/editions/selected-v1/ai-and-the-unequal-starting-point.html', 'en/literature/nothing-serious/editions/selected-v1/planet-gigi-gigi.html', 'en/literature/nothing-serious/editions/selected-v1/the-cost-of-being-needed.html')
+expected.push('zh/literature/nothing-serious/index.html', 'en/literature/nothing-serious/index.html', 'en/literature/nothing-serious/editions/selected-v1/ai-and-the-unequal-starting-point.html', 'en/literature/nothing-serious/editions/selected-v1/planet-gigi-gigi.html', 'en/literature/nothing-serious/editions/selected-v1/the-cost-of-being-needed.html')
 const seriesEntries = ['the-cost-of-being-needed', 'the-cost-of-attention', 'the-cost-of-being-loved', 'the-cost-of-loving-others']
-expected.push('zh/literature/the-cost-of-connection/index.html', 'en/literature/the-cost-of-connection/index.html', 'zh/literature/the-cost-of-connection/editions/selected-v1/the-cost-of-attention.html',
+expected.push('zh/literature/the-cost-of-connection/index.html', 'en/literature/the-cost-of-connection/index.html',
   ...seriesEntries.map(id => 'en/literature/the-cost-of-connection/editions/selected-v1/' + id + '.html'))
 expected.push('en/about.html')
 if (html.length !== expected.length || expected.some((path) => !html.includes(path))) throw new Error('Unexpected page set in build')
@@ -176,13 +176,12 @@ for (const lang of ['zh', 'en']) {
   const series = await readFile(resolve(output, lang + '/literature/the-cost-of-connection/index.html'), 'utf8')
   const original = await readFile(resolve(output, lang + '/literature/nothing-serious/index.html'), 'utf8')
   for (const id of seriesEntries) {
-    const articleLang = lang === 'zh' && id === 'the-cost-of-attention' ? 'zh' : 'en'
-    const article = articleLang + '/literature/the-cost-of-connection/editions/selected-v1/' + id
+    const article = 'en/literature/the-cost-of-connection/editions/selected-v1/' + id
     if (!series.includes(article + '"') || original.split('</main>')[0].includes('/' + id + '"')) throw new Error('Incorrect collection placement for ' + id)
     await readFile(resolve(output, article + '.html'), 'utf8')
   }
 }
-for (const [lang, id] of [['zh', 'the-cost-of-attention'], ['en', 'the-cost-of-being-needed']]) {
+for (const [lang, id] of [['en', 'the-cost-of-being-needed']]) {
   const edition = '/editions/selected-v1/' + id
   const old = await readFile(resolve(output, lang + '/literature/nothing-serious' + edition + '.html'), 'utf8')
   if (!old.includes('http-equiv="refresh"') || !old.includes(lang + '/literature/the-cost-of-connection' + edition)) throw new Error('Missing redirect for ' + id)

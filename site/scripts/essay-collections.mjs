@@ -55,7 +55,7 @@ export async function addEssayCollection(add, site, { id, number, scope }) {
     }
   }
   if (id === 'the-cost-of-connection') {
-    for (const [lang, entryId] of [['zh', 'the-cost-of-attention'], ['en', 'the-cost-of-being-needed']]) {
+    for (const [lang, entryId] of [['en', 'the-cost-of-being-needed']]) {
       const target = chapterLink({ id: entryId }, lang)
       const previous = target.replace('/the-cost-of-connection/', '/nothing-serious/')
       const base = (process.env.SITE_BASE || '/').slice(0, -1)

@@ -127,7 +127,7 @@ const nothingSeriousCollection = await addEssayCollection(add, site, {
 })
 const costOfConnectionCollection = await addEssayCollection(add, site, {
   id: 'the-cost-of-connection', number: '007', scope: {
-    'the-cost-of-being-needed': 'en', 'the-cost-of-attention': 'en,zh',
+    'the-cost-of-being-needed': 'en', 'the-cost-of-attention': 'en',
     'the-cost-of-being-loved': 'en', 'the-cost-of-loving-others': 'en'
   }
 })

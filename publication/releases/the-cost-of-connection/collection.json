@@ -20,10 +20,6 @@
       "title": "注意力的代价",
       "englishTitle": "The Cost of Attention",
       "versions": {
-        "zh": {
-          "file": "zh/the-cost-of-attention.md",
-          "sha256": "c0f1b5b5fe2959bad5b1eb87f1c059ae5181b2dcec34a16d688db9e630c4cbca"
-        },
         "en": {
           "file": "en/the-cost-of-attention.md",
           "sha256": "f2f0370a07f86239983cb7d66ad5aaabadea93a3d1f9abcccacb6d96f63eef72"
