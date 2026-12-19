@@ -122,7 +122,7 @@ const julianCollection = await addJulian(add, site)
 const thoughtExperimentsCollection = await addThoughtExperiments(add, site)
 const nothingSeriousCollection = await addEssayCollection(add, site, {
   id: 'nothing-serious', number: '006', scope: {
-    'ai-and-the-unequal-starting-point': 'en', 'planet-gigi-gigi': 'en'
+    'ai-and-the-unequal-starting-point': 'en', 'planet-gigi-gigi': 'en', 'recording-is-a-form-of-resistance': 'en,zh'
   }
 })
 const costOfConnectionCollection = await addEssayCollection(add, site, {

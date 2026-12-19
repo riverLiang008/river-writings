@@ -25,6 +25,21 @@
           "sha256": "3f159b5dc7abb069ebeb0c71cb34266036d01ca62ea1176986527eec2cdcfdab"
         }
       }
+    },
+    {
+      "id": "recording-is-a-form-of-resistance",
+      "versions": {
+        "en": {
+          "file": "en/recording-is-a-form-of-resistance.md",
+          "sha256": "c88410e20ad76406097ded29fd759ea516cde6555289a6fd703e2e2e88ee812b"
+        },
+        "zh": {
+          "file": "zh/recording-is-a-form-of-resistance.md",
+          "sha256": "7e9b2cb029fc017937dc57aa5c0de546a3a06f8722abbf89de3a11c56acc98c2"
+        }
+      },
+      "englishTitle": "Recording Is a Form of Resistance?",
+      "title": "记录是一种抵抗？"
     }
   ]
 }
