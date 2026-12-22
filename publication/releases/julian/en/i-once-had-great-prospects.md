@@ -10,7 +10,7 @@ I once had great prospects. Now I am just someone small, with a dim future. I so
 
 Watching the people I once knew grow dispirited and indistinct, one by one, leaves me with a bitter feeling. Our generation has barely begun to live, yet already we must learn to survive among the ruins of history, trying, in that struggle, to find a little meaning, a little light, a harbour where the heart can rest. But wave after wave sweeps us up again, back into turmoil that is uncertain, unclear, bewildering. I feel as though I live in an underground cage. I strike a match, light myself with its tiny flame, reach up to touch the cracks in the low ceiling and gauge my chances of escape—but no one knows whether a larger cage lies beyond this dungeon. No one knows what it looks like outside. I have only one thought: get out, get out, get out.
 
-What really kills you here is the slow corrosion of time—it eats away at youth, vitality and enthusiasm, until a person becomes a puddle of mud—indistinct, shapeless. Get out? Get out? Get out?
+What is truly deadly here is the slow corrosion of time — it gnaws away at youth, vitality, and enthusiasm, eventually reducing a person to a puddle of mud — indistinct, without shape. Escape? Escape? Escape?
 
 I think of the little girl in the 2010 film *True Grit*. After that magnificent, sweeping adventure, her life seems to me to settle into dullness and stagnation. Those around her see her as a “cranky old maid”. She has lost an arm. Seen from behind, she is solitary and steadfast, like a tree in the wind.
 
