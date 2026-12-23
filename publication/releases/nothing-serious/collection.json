@@ -40,6 +40,21 @@
       },
       "englishTitle": "Recording Is a Form of Resistance?",
       "title": "记录是一种抵抗？"
+    },
+    {
+      "id": "lightness-and-weight",
+      "versions": {
+        "en": {
+          "file": "en/lightness-and-weight.md",
+          "sha256": "99fffb3d5230e994eb41baaf8c911e042d1ef85ba4a0eba5996fa2e1761f971a"
+        },
+        "zh": {
+          "file": "zh/lightness-and-weight.md",
+          "sha256": "c4709955e8dccd3cb5cdcd0363c39a353ba5536ce52339422f1086c7787cc1b6"
+        }
+      },
+      "englishTitle": "Lightness and Weight",
+      "title": "轻与重"
     }
   ]
 }

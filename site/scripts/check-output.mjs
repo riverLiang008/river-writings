@@ -21,13 +21,18 @@ const html = files.filter((path) => path.endsWith('.html'))
 expected.push('zh/preface.html', 'en/preface.html', ...['zh', 'en'].flatMap(lang => [`${lang}/literature/julian/index.html`, ...['perhaps-an-unemployed-drifter', 'the-coin-is-still-in-the-air', 'between-two-worlds', 'a-mark', 'january-fourteenth', 'go-to-germany', 'a-day-asleep-in-the-restroom', 'i-want-freedom', 'when-freedom-falls-silent', 'the-clouds-too-are-still', 'future-war-ruins', 'i-once-had-great-prospects', 'living-below-the-trees', 'a-group-of-diary-entries', 'am-i-sliding-into-mediocrity', 'julian'].map(id => `${lang}/literature/julian/editions/selected-v1/${id}.html`)]))
 expected.push(...['zh', 'en'].flatMap(lang => [`${lang}/literature/thought-experiments/index.html`, `${lang}/literature/thought-experiments/editions/selected-v1/sstm.html`, `${lang}/literature/thought-experiments/editions/selected-v1/ad.html`]))
 expected.push('zh/literature/nothing-serious/index.html', 'en/literature/nothing-serious/index.html', 'en/literature/nothing-serious/editions/selected-v1/ai-and-the-unequal-starting-point.html', 'en/literature/nothing-serious/editions/selected-v1/planet-gigi-gigi.html', 'en/literature/nothing-serious/editions/selected-v1/the-cost-of-being-needed.html')
-const recordingPath = '/literature/nothing-serious/editions/selected-v1/recording-is-a-form-of-resistance'
-for (const lang of ['zh', 'en']) {
-  expected.push(lang + recordingPath + '.html')
-  const index = await readFile(resolve(output, lang + '/literature/nothing-serious/index.html'), 'utf8')
-  const page = await readFile(resolve(output, lang + recordingPath + '.html'), 'utf8')
-  const other = lang === 'zh' ? 'en' : 'zh'
-  if (!index.includes(lang + recordingPath) || !page.includes(other + recordingPath) || !page.includes('559efee64d4d')) throw new Error('Missing recording essay link for ' + lang)
+for (const [slug, mediumId] of [
+  ['recording-is-a-form-of-resistance', '559efee64d4d'],
+  ['lightness-and-weight', '759b01cb7882']
+]) {
+  const essayPath = '/literature/nothing-serious/editions/selected-v1/' + slug
+  for (const lang of ['zh', 'en']) {
+    expected.push(lang + essayPath + '.html')
+    const index = await readFile(resolve(output, lang + '/literature/nothing-serious/index.html'), 'utf8')
+    const page = await readFile(resolve(output, lang + essayPath + '.html'), 'utf8')
+    const other = lang === 'zh' ? 'en' : 'zh'
+    if (!index.includes(lang + essayPath) || !page.includes(other + essayPath) || !page.includes(mediumId)) throw new Error('Missing essay link for ' + lang + essayPath)
+  }
 }
 const seriesEntries = ['the-cost-of-being-needed', 'the-cost-of-attention', 'the-cost-of-being-loved', 'the-cost-of-loving-others']
 expected.push('zh/literature/the-cost-of-connection/index.html', 'en/literature/the-cost-of-connection/index.html',
